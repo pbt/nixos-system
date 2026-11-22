@@ -578,8 +578,8 @@
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
       AllowUsers = [ "pb" ];
-      MaxAuthTries = 20;
-      PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+      # MaxAuthTries = 20;
+      # PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
     };
   };
 
