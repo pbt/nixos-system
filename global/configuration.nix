@@ -32,8 +32,8 @@
 
   nix.settings.trusted-public-keys = [
     "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
     "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-    "lantian:eeauq+w+6r7etwnmyjevwx5kogebpjlbfplzgltnvhc="
   ];
 
   fileSystems = {
@@ -218,6 +218,7 @@
       "wheel"
       "i2c" # needed for monitor control/ddc
       "docker" # run w/o sudo
+      "sshd"
     ];
     shell = pkgs.nushell;
     packages = with pkgs; [
@@ -544,7 +545,6 @@
   ];
 
   programs.ssh = {
-    package = pkgs-stable.openssh;
     enableAskPassword = true;
     askPassword = "";
     # startAgent = false;
@@ -570,16 +570,15 @@
   # Enable the OpenSSH daemon.
   services.openssh = {
     enable = true;
-    package = pkgs-stable.openssh;
     openFirewall = true;
     settings = {
       AllowAgentForwarding = true;
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
-      AllowUsers = [ "pb" ];
-      # MaxAuthTries = 20;
-      # PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+      # AllowUsers = [ "pb" ];
+      MaxAuthTries = 3;
+      PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
     };
   };
 
