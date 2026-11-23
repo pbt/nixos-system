@@ -335,15 +335,15 @@
     serviceConfig.ExecStart = "${pkgs.bluez}/bin/mpris-proxy";
   };
 
-  programs._1password.enable = true;
-  programs._1password.package = pkgs-stable._1password-cli;
-  programs._1password-gui = {
-    enable = true;
-    package = pkgs-stable._1password-gui;
-    # Certain features, including CLI integration and system authentication support,
-    # require enabling PolKit integration on some desktop environments (e.g. Plasma).
-    polkitPolicyOwners = [ "pb" ];
-  };
+  # programs._1password.enable = true;
+  # programs._1password.package = pkgs-stable._1password-cli;
+  # programs._1password-gui = {
+  #   enable = true;
+  #   package = pkgs-stable._1password-gui;
+  #   # Certain features, including CLI integration and system authentication support,
+  #   # require enabling PolKit integration on some desktop environments (e.g. Plasma).
+  #   polkitPolicyOwners = [ "pb" ];
+  # };
 
   security.polkit.enable = true; # polkit
 
