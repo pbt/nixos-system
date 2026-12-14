@@ -55,6 +55,7 @@
   services.udev = {
 
     packages = with pkgs; [
+      keychron-udev-rules
       qmk
       qmk-udev-rules # the only relevant
       qmk_hid
