@@ -225,8 +225,7 @@
     packages = with pkgs; [
       bitwarden-desktop
       bitwarden-cli
-      # figma-agent
-      aseprite
+      # aseprite
       browsh
       (pkgs.lutris.override {
         extraLibraries = pkgs: [
@@ -389,7 +388,6 @@
       fira-sans
       inconsolata
       inter
-      iosevka
       libertine
       mplus-outline-fonts.githubRelease
       nerd-fonts._0xproto
