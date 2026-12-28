@@ -71,7 +71,7 @@
   programs.steam.extraCompatPackages = with pkgs; [
     proton-ge-bin
   ];
-  programs.steam.package = pkgs.steam.override {
+  programs.steam.package = pkgs.steamWithMillennium.override {
     extraPkgs =
       pkgs': with pkgs'; [
         libXcursor
