@@ -20,6 +20,12 @@
 
   services.thermald.enable = true;
 
+  services.logind = {
+    enable = true;
+    settings.Login = {
+      handleLidSwitchExternalPower = "ignore";
+    };
+  };
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
 
