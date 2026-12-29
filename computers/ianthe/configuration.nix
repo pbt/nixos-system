@@ -23,7 +23,8 @@
   services.logind = {
     enable = true;
     settings.Login = {
-      handleLidSwitchExternalPower = "ignore";
+      HandleLidSwitchExternalPower = "ignore";
+      HandleLidSwitchDocked = "ignore";
     };
   };
   # Bootloader.
