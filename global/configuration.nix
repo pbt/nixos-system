@@ -265,10 +265,6 @@
     nssmdns4 = true;
     openFirewall = true;
     nssmdns6 = true;
-    publish = {
-      enable = true;
-      addresses = true;
-    };
   };
 
   # pb: fprintd
